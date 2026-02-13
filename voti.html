@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulazione Consultazione Pubblica</title>
+    <link rel="stylesheet" href="css/css.css">
+	
+</head>
+
+<body>
+
+<header>
+    <h1>Comune di Sperlonga</h1>
+    <p>Area Partecipazione - Consultazione Pubblica</p>
+</header>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div id="home">
+        <h2>Partecipa alla consultazione pubblica</h2>
+        <p>Per partecipare è necessario autenticarsi.</p>
+        <button onclick="showLogin()">Accedi con SPID</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="hidden">
+        <h2>Accesso SPID (Simulazione)</h2>
+
+        <label>Username SPID</label>
+        <input type="text" id="username">
+
+        <label>Password SPID</label>
+        <input type="password" id="password">
+
+        <button onclick="login()">Entra</button>
+    </div>
+
+    <!-- PRIVACY -->
+    <div id="privacy" class="hidden">
+        <h2>Informativa Privacy (GDPR)</h2>
+
+        <div class="notice">
+            I tuoi dati (nome, cognome, codice fiscale, email) saranno trattati
+            dal Comune esclusivamente per finalità di partecipazione alla consultazione.
+            I dati saranno conservati per il tempo necessario alla gestione del procedimento.
+            Puoi esercitare i tuoi diritti scrivendo al Responsabile della Protezione dei Dati.
+        </div>
+
+        <input type="checkbox" id="privacyCheck">
+        <label>Ho letto e accetto l’informativa privacy (obbligatorio)</label>
+
+        <h3>Cookie</h3>
+        <input type="checkbox" checked disabled>
+        <label>Cookie tecnici (necessari)</label><br>
+
+        <input type="checkbox" id="cookieAnalytics">
+        <label>Cookie di analisi (facoltativi)</label>
+
+        <button onclick="acceptPrivacy()">Continua</button>
+    </div>
+
+    <!-- QUESTIONARIO -->
+    <div id="questionnaire" class="hidden">
+        <h2>Questionario Consultazione</h2>
+
+        <label>1. Sei favorevole al nuovo piano urbano?</label><br>
+        <input type="radio" name="q1" value="Si"> Sì<br>
+        <input type="radio" name="q1" value="No"> No<br><br>
+
+        <label>2. Suggerimenti o osservazioni:</label>
+        <textarea rows="4"></textarea>
+
+        <h3>Modalità di pubblicazione</h3>
+        <input type="radio" name="visibility" value="Pubblico" checked>
+        Rendere pubblico il mio nome<br>
+
+        <input type="radio" name="visibility" value="Anonimo">
+        Partecipare in forma anonima<br>
+
+        <button onclick="submitForm()">Invia</button>
+    </div>
+
+    <!-- CONFERMA -->
+    <div id="confirmation" class="hidden">
+        <h2>Invio completato</h2>
+        <p>La tua partecipazione è stata registrata correttamente.</p>
+    </div>
+
+</div>
+
+<script src="JS/js.js"></script>
+</body>
+</html>
